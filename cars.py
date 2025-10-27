@@ -73,6 +73,37 @@ def deletecarsave():
     car_delete.execute()
     return redirect(url_for('readcar'))
 
+@app.route('/updatecarsave', methods=['GET', 'POST'])
+def updatecarsave():
+    fOldName = request.form['oldName']
+    fNewName = request.form['newName']
+    fBrand = request.form['carBrand']
+    fModel = request.form['carModel']
+    fPrice = request.form['carPrice']
+
+    # cari data berdasarkan nama lama
+    query = TBCars.update(
+        carname=fNewName,
+        carbrand=fBrand,
+        carmodel=fModel,
+        carprice=fPrice
+    ).where(TBCars.carname == fOldName)
+
+    updated = query.execute()
+    if updated == 0:
+        return f"Data dengan nama {fOldName} tidak ditemukan."
+    return redirect(url_for('readcar'))
+
+
+@app.route('/searchcarsave', methods=['GET', 'POST'])
+def searchcarsave():
+    keyword = request.form['keyword']
+    # cari berdasarkan name atau brand yang mengandung keyword
+    rows = TBCars.select().where(
+        (TBCars.carname.contains(keyword)) | (TBCars.carbrand.contains(keyword))
+    )
+    return render_template('readcar.html', rows=rows, appType=appType)
+
 @app.route('/searchcar')
 def searchcar():
     return render_template('searchcar.html', appType=appType)

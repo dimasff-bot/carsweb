@@ -35,7 +35,13 @@
         <div class="row">
             <div class="col-md-12">
                 <h4>Search Car Data</h4>
-                <p>Silahkan diteruskan ... </p>
+                <form role="form" action="{{url_for('searchcarsave')}}" method="POST">
+                    <div class="form-group">
+                        <label for="keyword">Keyword (Name / Brand)</label>
+                        <input type="text" class="form-control" id="keyword" name="keyword" placeholder="Search keyword..." required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </form>
             </div>
             
         </div>
